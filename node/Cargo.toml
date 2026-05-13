@@ -2,6 +2,7 @@
 name = "archon-node"
 version = "0.1.0"
 edition = "2021"
+build = "build.rs"
 
 [[bin]]
 name = "archon-node"
@@ -9,9 +10,66 @@ path = "src/main.rs"
 
 [dependencies]
 archon-runtime = { path = "../runtime" }
-# sc-service, sc-cli, sc-executor will be added here when building the full node binary.
-# They are excluded from workspace deps to avoid yanked transitive crates (core2, multihash)
-# that are present in the sc-network dep tree at this SDK tag.
-anyhow = { workspace = true }
-tracing = { workspace = true }
+
+# CLI / async
+clap     = { workspace = true }
+futures  = { workspace = true }
+jsonrpsee = { workspace = true }
+serde_json = { workspace = true, default-features = true }
+
+# Substrate client
+sc-basic-authorship    = { workspace = true }
+sc-cli                 = { workspace = true }
+sc-client-api          = { workspace = true }
+sc-consensus           = { workspace = true }
+sc-consensus-aura      = { workspace = true }
+sc-consensus-grandpa   = { workspace = true }
+sc-executor            = { workspace = true }
+sc-network             = { workspace = true }
+sc-offchain            = { workspace = true }
+sc-service             = { workspace = true }
+sc-telemetry           = { workspace = true }
+sc-transaction-pool    = { workspace = true }
+sc-transaction-pool-api = { workspace = true }
+
+# Substrate primitives (std)
+sp-api               = { workspace = true, default-features = true }
+sp-block-builder     = { workspace = true, default-features = true }
+sp-blockchain        = { workspace = true }
+sp-consensus-aura    = { workspace = true, default-features = true }
+sp-consensus-grandpa = { workspace = true, default-features = true }
+sp-core              = { workspace = true, default-features = true }
+sp-genesis-builder   = { workspace = true, default-features = true }
+sp-inherents         = { workspace = true, default-features = true }
+sp-io                = { workspace = true, default-features = true }
+sp-keyring           = { workspace = true, default-features = true }
+sp-runtime           = { workspace = true, default-features = true }
+sp-timestamp         = { workspace = true }
+
+# FRAME / RPC
+frame-system                   = { workspace = true, default-features = true }
+frame-metadata-hash-extension  = { workspace = true, default-features = true }
+pallet-transaction-payment     = { workspace = true, default-features = true }
+pallet-transaction-payment-rpc = { workspace = true }
+substrate-frame-rpc-system     = { workspace = true }
+frame-benchmarking-cli         = { workspace = true }
+
+# Utilities
+anyhow             = { workspace = true }
+tracing            = { workspace = true }
 tracing-subscriber = { workspace = true }
+
+[build-dependencies]
+substrate-build-script-utils = { workspace = true, default-features = true }
+
+[features]
+default = ["std"]
+std = ["archon-runtime/std"]
+runtime-benchmarks = [
+    "archon-runtime/runtime-benchmarks",
+    "frame-benchmarking-cli/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+    "pallet-transaction-payment/runtime-benchmarks",
+    "sc-service/runtime-benchmarks",
+    "sp-runtime/runtime-benchmarks",
+]

@@ -11,35 +11,92 @@ members = [
 ]
 
 [workspace.dependencies]
-# Polkadot SDK — runtime/pallet primitives (pinned to stable2603-2)
-# sc-* client crates are intentionally omitted here; add them directly in node/Cargo.toml
-# when the full node binary is ready, as they pull in a heavy client dep tree.
-frame-support = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-frame-system = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-frame-executive = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-sp-core = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-sp-runtime = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-sp-std = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-sp-io = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-pallet-balances = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-pallet-timestamp = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
-pallet-transaction-payment = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+# ── Polkadot SDK pin ────────────────────────────────────────────────────────
+# Runtime primitives (no_std-capable, default-features = false)
+frame-support            = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+frame-system             = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+frame-executive          = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+frame-metadata-hash-extension = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+frame-system-rpc-runtime-api  = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
 
-# Web / async
-axum = { version = "0.7", features = ["tokio"] }
+sp-api               = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-block-builder     = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-core              = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-genesis-builder   = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-inherents         = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-io                = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-offchain          = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-runtime           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-session           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-std               = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-storage           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-transaction-pool  = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-version           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+
+sp-consensus-aura    = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-consensus-grandpa = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+sp-keyring           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+
+pallet-aura                = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-balances            = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-grandpa             = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-sudo                = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-timestamp           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-transaction-payment = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+pallet-transaction-payment-rpc-runtime-api = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+
+substrate-wasm-builder = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2", default-features = false }
+
+# Node / client crates (std-only, used only by the node binary)
+sc-basic-authorship    = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-cli                 = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-client-api          = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-consensus           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-consensus-aura      = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-consensus-grandpa   = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-executor            = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-network             = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-offchain            = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-service             = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-telemetry           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-transaction-pool    = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sc-transaction-pool-api = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sp-blockchain          = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+sp-timestamp           = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+substrate-frame-rpc-system     = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+pallet-transaction-payment-rpc = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+substrate-build-script-utils   = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+frame-benchmarking-cli         = { git = "https://github.com/paritytech/polkadot-sdk", tag = "polkadot-stable2603-2" }
+
+# ── Encoding ────────────────────────────────────────────────────────────────
+codec      = { package = "parity-scale-codec", version = "3", default-features = false, features = ["derive"] }
+scale-info = { version = "2", default-features = false, features = ["derive"] }
+
+# ── Web / async ─────────────────────────────────────────────────────────────
+axum  = { version = "0.7", features = ["tokio"] }
 tokio = { version = "1", features = ["full"] }
 
-# Substrate client
+# ── Substrate client (off-chain tooling) ────────────────────────────────────
 subxt = { version = "0.50" }
 
-# Serialization
-serde = { version = "1", features = ["derive"] }
-serde_json = { version = "1" }
+# ── Serialization ───────────────────────────────────────────────────────────
+serde      = { version = "1", default-features = false, features = ["derive"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
 
-# Cryptography
+# ── Cryptography ────────────────────────────────────────────────────────────
 bbs = { version = "0.4" }
 
-# Utilities
-anyhow = { version = "1" }
-tracing = { version = "0.1" }
+# ── Utilities ───────────────────────────────────────────────────────────────
+anyhow             = { version = "1" }
+clap               = { version = "4", features = ["derive"] }
+futures            = { version = "0.3", features = ["thread-pool"] }
+jsonrpsee          = { version = "0.24", features = ["server"] }
+tracing            = { version = "0.1" }
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# ── Patches ──────────────────────────────────────────────────────────────────
+# core2 v0.4.0 was yanked from crates.io after polkadot-stable2603-2 was cut.
+# multihash 0.17.0 (via litep2p → sc-network) requires it exactly.
+# We patch it from the upstream git source at the commit that published 0.4.0.
+[patch.crates-io]
+core2 = { git = "https://github.com/bbqsrc/core2", rev = "545e84bcb0f2" }
