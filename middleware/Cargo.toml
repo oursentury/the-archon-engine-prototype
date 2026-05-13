@@ -1,0 +1,19 @@
+[package]
+name = "archon-middleware"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "archon-middleware"
+path = "src/main.rs"
+
+[dependencies]
+archon-crypto = { path = "../crypto" }
+axum = { workspace = true }
+tokio = { workspace = true }
+subxt = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
