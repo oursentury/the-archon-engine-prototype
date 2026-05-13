@@ -1,0 +1,17 @@
+[package]
+name = "archon-node"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "archon-node"
+path = "src/main.rs"
+
+[dependencies]
+archon-runtime = { path = "../runtime" }
+# sc-service, sc-cli, sc-executor will be added here when building the full node binary.
+# They are excluded from workspace deps to avoid yanked transitive crates (core2, multihash)
+# that are present in the sc-network dep tree at this SDK tag.
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
