@@ -8,36 +8,106 @@ name = "archon_runtime"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-pallet-archon-registry = { path = "../pallets/archon-registry", default-features = false }
+# Encoding
+codec      = { workspace = true }
+scale-info = { workspace = true }
+serde_json = { workspace = true }
+
+# FRAME
+frame-support                 = { workspace = true }
+frame-system                  = { workspace = true }
+frame-executive               = { workspace = true }
+frame-metadata-hash-extension = { workspace = true }
+frame-system-rpc-runtime-api  = { workspace = true }
+
+# Pallets
+pallet-aura                = { workspace = true }
+pallet-balances            = { workspace = true }
+pallet-grandpa             = { workspace = true }
+pallet-sudo                = { workspace = true }
+pallet-timestamp           = { workspace = true }
+pallet-transaction-payment = { workspace = true }
+pallet-transaction-payment-rpc-runtime-api = { workspace = true }
+
+# Archon pallets
+pallet-archon-registry   = { path = "../pallets/archon-registry",   default-features = false }
 pallet-archon-credential = { path = "../pallets/archon-credential", default-features = false }
 pallet-archon-settlement = { path = "../pallets/archon-settlement", default-features = false }
-frame-support = { workspace = true }
-frame-system = { workspace = true }
-frame-executive = { workspace = true }
-sp-core = { workspace = true }
-sp-runtime = { workspace = true }
-sp-std = { workspace = true }
-sp-io = { workspace = true }
-pallet-balances = { workspace = true }
-pallet-timestamp = { workspace = true }
-pallet-transaction-payment = { workspace = true }
-serde = { workspace = true, optional = true }
+
+# Primitives
+sp-api               = { workspace = true }
+sp-block-builder     = { workspace = true }
+sp-consensus-aura    = { workspace = true, features = ["serde"] }
+sp-consensus-grandpa = { workspace = true, features = ["serde"] }
+sp-core              = { workspace = true, features = ["serde"] }
+sp-genesis-builder   = { workspace = true }
+sp-inherents         = { workspace = true }
+sp-io                = { workspace = true }
+sp-keyring           = { workspace = true }
+sp-offchain          = { workspace = true }
+sp-runtime           = { workspace = true, features = ["serde"] }
+sp-session           = { workspace = true }
+sp-storage           = { workspace = true }
+sp-transaction-pool  = { workspace = true }
+sp-version           = { workspace = true, features = ["serde"] }
+
+# WASM builder (build-time only, enabled via std feature)
+substrate-wasm-builder = { workspace = true, optional = true }
+
+[build-dependencies]
+substrate-wasm-builder = { workspace = true, default-features = true }
 
 [features]
 default = ["std"]
 std = [
-    "serde",
-    "frame-support/std",
-    "frame-system/std",
+    "codec/std",
+    "scale-info/std",
+    "serde_json/std",
+
     "frame-executive/std",
-    "sp-core/std",
-    "sp-runtime/std",
-    "sp-std/std",
-    "sp-io/std",
+    "frame-metadata-hash-extension/std",
+    "frame-support/std",
+    "frame-system-rpc-runtime-api/std",
+    "frame-system/std",
+
+    "pallet-aura/std",
     "pallet-balances/std",
+    "pallet-grandpa/std",
+    "pallet-sudo/std",
     "pallet-timestamp/std",
+    "pallet-transaction-payment-rpc-runtime-api/std",
     "pallet-transaction-payment/std",
+
     "pallet-archon-registry/std",
     "pallet-archon-credential/std",
     "pallet-archon-settlement/std",
+
+    "sp-api/std",
+    "sp-block-builder/std",
+    "sp-consensus-aura/std",
+    "sp-consensus-grandpa/std",
+    "sp-core/std",
+    "sp-genesis-builder/std",
+    "sp-inherents/std",
+    "sp-io/std",
+    "sp-keyring/std",
+    "sp-offchain/std",
+    "sp-runtime/std",
+    "sp-session/std",
+    "sp-storage/std",
+    "sp-transaction-pool/std",
+    "sp-version/std",
+
+    "substrate-wasm-builder",
+]
+
+runtime-benchmarks = [
+    "frame-support/runtime-benchmarks",
+    "frame-system/runtime-benchmarks",
+    "pallet-balances/runtime-benchmarks",
+    "pallet-grandpa/runtime-benchmarks",
+    "pallet-sudo/runtime-benchmarks",
+    "pallet-timestamp/runtime-benchmarks",
+    "pallet-transaction-payment/runtime-benchmarks",
+    "sp-runtime/runtime-benchmarks",
 ]
